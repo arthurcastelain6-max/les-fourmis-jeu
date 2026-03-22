@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Les Fourmis - Expérience Interactive</title>
+
+<style>
+body {
+    margin:0;
+    font-family: Arial;
+    background: radial-gradient(circle at center, #111, #000);
+    color:white;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+#container {
+    max-width:800px;
+    padding:40px;
+    border:2px solid orange;
+    border-radius:20px;
+    box-shadow:0 0 30px orange;
+    background:rgba(0,0,0,0.85);
+}
+
+h1 {
+    color:orange;
+    font-size:42px;
+}
+
+#story {
+    font-size:18px;
+    line-height:1.6;
+    margin:30px 0;
+    animation:fadeIn 3s forwards;
+}
+
+button {
+    padding:15px 25px;
+    font-size:18px;
+    background:orange;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+button:hover {
+    background:red;
+    transform:scale(1.1);
+}
+
+@keyframes fadeIn {
+    from {opacity:0;}
+    to {opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<div id="container">
+
+<h1>🐜 Les Fourmis</h1>
+
+<div id="story">
+Dans l’obscurité du sol, une civilisation entière vit et s’organise.<br><br>
+
+Tu n’es pas humain.<br>
+Tu es une fourmi.<br><br>
+
+Ton nom est 103683.<br>
+Ta mission : explorer, comprendre, survivre.<br><br>
+
+Mais au-delà des galeries… un autre monde existe.<br>
+Celui des humains.<br><br>
+
+Leur science fascine.<br>
+Leur comportement intrigue.<br><br>
+
+Et si… ce n’étaient pas eux qui observaient les fourmis,<br>
+mais les fourmis qui observaient les humains ?
+</div>
+
+<button onclick="startGame()">Commencer l’expérience</button>
+
+</div>
+
+<script>
+function startGame(){
+    window.location.href = "fourmis_story_final.html";
+}
+</script>
+
+</body>
+</html>

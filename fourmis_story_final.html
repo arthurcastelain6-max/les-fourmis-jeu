@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Les Fourmis - Récit Interactif</title>
+
+<style>
+body {
+    margin:0;
+    font-family: Arial;
+    background: linear-gradient(135deg, #000, #1a1a1a);
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+#game {
+    width:750px;
+    padding:30px;
+    background:#111;
+    border:2px solid orange;
+    border-radius:15px;
+    box-shadow:0 0 30px orange;
+}
+
+h1 {
+    text-align:center;
+    color:orange;
+}
+
+#text {
+    margin:20px 0;
+    font-size:18px;
+    line-height:1.6;
+}
+
+button {
+    display:block;
+    width:100%;
+    margin:10px 0;
+    padding:12px;
+    background:orange;
+    border:none;
+    cursor:pointer;
+    font-size:16px;
+    border-radius:8px;
+}
+
+button:hover {
+    background:red;
+}
+
+.feedback {
+    margin-top:10px;
+    font-weight:bold;
+}
+
+.good { color:lime; }
+.bad { color:red; }
+
+.fade {
+    animation:fade 0.5s;
+}
+
+@keyframes fade {
+    from{opacity:0;}
+    to{opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<div id="game">
+<h1>🐜 Les Fourmis - Récit Interactif</h1>
+<div id="text"></div>
+<div id="choices"></div>
+<div id="feedback"></div>
+<button id="nextBtn" style="display:none;" onclick="next()">Continuer</button>
+</div>
+
+<script>
+let score = 0;
+let step = 0;
+
+const scenes = [
+
+{
+text: "Tu es la fourmi éclaireuse 103683. Ta mission est essentielle : comprendre le monde et les humains.",
+},
+
+{
+text: "Dans le roman 'Les Fourmis' de Bernard Werber, deux récits s'entremêlent : celui des humains et celui des fourmis. Cette double narration permet de comparer deux formes d'intelligence.",
+question:true,
+answers:[
+{text:"Un seul point de vue humain", correct:false},
+{text:"Deux récits parallèles", correct:true},
+{text:"Une simple fiction fantastique", correct:false}
+]
+},
+
+{
+text: "Tu observes ta propre société. Elle est parfaitement organisée, chaque fourmi ayant un rôle précis. Werber montre ainsi une intelligence collective impressionnante.",
+question:true,
+answers:[
+{text:"Une société désorganisée", correct:false},
+{text:"Une société organisée et hiérarchisée", correct:true},
+{text:"Une société sans règles", correct:false}
+]
+},
+
+{
+text: "En étudiant les humains, tu découvres leur science. Elle leur permet de comprendre le monde, mais elle a aussi ses limites.",
+question:true,
+answers:[
+{text:"La science est inutile", correct:false},
+{text:"La science aide à comprendre le monde", correct:true},
+{text:"La science est toujours négative", correct:false}
+]
+},
+
+{
+text: "Cependant, certains humains refusent la science. Werber montre que ce rejet vient souvent de la peur ou de l’ignorance.",
+question:true,
+answers:[
+{text:"Par peur et ignorance", correct:true},
+{text:"Par logique scientifique", correct:false},
+{text:"Par curiosité", correct:false}
+]
+},
+
+{
+text: "Tu comprends que le roman mélange science et imagination. Cette combinaison permet au lecteur de réfléchir autrement au monde.",
+question:true,
+answers:[
+{text:"L’imagination aide à comprendre la science", correct:true},
+{text:"Elles sont opposées", correct:false},
+{text:"La science supprime l’imagination", correct:false}
+]
+},
+
+{
+text: "Finalement, tu compares humains et fourmis. Aucune espèce n’est parfaite, chacune possède ses forces et ses limites.",
+question:true,
+answers:[
+{text:"Les humains sont supérieurs", correct:false},
+{text:"Chaque espèce a ses forces", correct:true},
+{text:"Les fourmis sont inutiles", correct:false}
+]
+},
+
+{
+text: "FIN",
+end:true
+}
+
+];
+
+function showScene(){
+let s = scenes[step];
+document.getElementById("feedback").innerHTML = "";
+
+let html = `<div class="fade">${s.text}</div>`;
+document.getElementById("text").innerHTML = html;
+
+if(s.question){
+let buttons = "";
+s.answers.forEach((a,i)=>{
+buttons += `<button onclick="answer(${a.correct})">${a.text}</button>`;
+});
+document.getElementById("choices").innerHTML = buttons;
+document.getElementById("nextBtn").style.display="none";
+}
+else if(s.end){
+let result = "";
+if(score >=5){
+result = "🏆 Analyse excellente : tu as parfaitement compris le roman.";
+}
+else if(score >=3){
+result = "👍 Bonne compréhension, mais tu peux approfondir.";
+}
+else{
+result = "⚠️ Compréhension insuffisante.";
+}
+
+document.getElementById("choices").innerHTML =
+`<h2>Score : ${score}/6</h2>
+<p>${result}</p>
+<p><strong>Conclusion :</strong> Bernard Werber montre que la science et l’imagination sont complémentaires et permettent de mieux comprendre le vivant.</p>`;
+
+document.getElementById("nextBtn").style.display="none";
+}
+else{
+document.getElementById("choices").innerHTML="";
+document.getElementById("nextBtn").style.display="block";
+}
+}
+
+function answer(correct){
+let feedback = document.getElementById("feedback");
+
+if(correct){
+score++;
+feedback.innerHTML = "<p class='feedback good'>✔ Bonne réponse ! Analyse pertinente.</p>";
+}
+else{
+feedback.innerHTML = "<p class='feedback bad'>❌ Mauvaise réponse. Relis bien l'analyse.</p>";
+}
+
+document.getElementById("choices").innerHTML="";
+document.getElementById("nextBtn").style.display="block";
+}
+
+function next(){
+step++;
+showScene();
+}
+
+showScene();
+</script>
+
+</body>
+</html>
